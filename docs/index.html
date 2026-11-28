@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SonicBridge — Multi-Device Windows Audio Router &amp; Splitter</title>
+  <meta name="description" content="Extend Windows laptop audio to Bluetooth and onboard speakers simultaneously with latency sync, independent volume sliders, and per-app audio routing." />
+  <style>
+    :root {
+      --bg: #0f131a;
+      --card: #181f2a;
+      --border: #283244;
+      --text: #eef2f8;
+      --muted: #9aa7bd;
+      --accent: #2589bd;
+      --accent-hover: #1d709c;
+      --green: #38b27b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 920px; margin: 0 auto; padding: 48px 24px; }
+    header { text-align: center; padding: 40px 0 48px; }
+    .badge {
+      display: inline-block;
+      background: rgba(37, 137, 189, 0.16);
+      color: #63c2f5;
+      border: 1px solid rgba(37, 137, 189, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 2.8rem; letter-spacing: -0.02em; margin-bottom: 14px; }
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.15rem;
+      max-width: 660px;
+      margin: 0 auto 30px;
+    }
+    .cta-group { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 13px 26px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { background: #202938; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin: 28px 0 44px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; color: #fff; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    .steps {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 32px;
+    }
+    .steps h2 { font-size: 1.35rem; margin-bottom: 14px; }
+    .steps ol { padding-left: 20px; color: var(--muted); }
+    .steps li { margin-bottom: 10px; }
+    .steps strong { color: var(--text); }
+    .note {
+      background: rgba(56, 178, 123, 0.1);
+      border-left: 4px solid var(--green);
+      padding: 14px 18px;
+      border-radius: 6px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Windows 10 / 11 &bull; Open Source</div>
+      <h1>SonicBridge</h1>
+      <p class="subtitle">
+        Extend your laptop audio to a Bluetooth speaker while keeping onboard speakers active,
+        synchronize Bluetooth delay, and route individual apps to separate sound devices.
+      </p>
+      <div class="cta-group">
+        <a id="download-btn" class="btn btn-primary" href="https://github.com">Download Installer (.exe)</a>
+        <a id="repo-btn" class="btn btn-secondary" href="https://github.com">View Source on GitHub</a>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Dual-Speaker Mirroring</h3>
+        <p>Captures WASAPI loopback audio and streams simultaneously to your laptop speakers and Bluetooth A2DP device.</p>
+      </div>
+      <div class="card">
+        <h3>Bluetooth Latency Sync</h3>
+        <p>Adjustable 0&ndash;400 ms ring-buffer delay aligns wired speaker output with Bluetooth wireless lag to eliminate echo.</p>
+      </div>
+      <div class="card">
+        <h3>Per-App Audio Routing</h3>
+        <p>Send Chrome to your onboard speakers while Edge or Spotify plays exclusively on Bluetooth&mdash;no manual OS digging.</p>
+      </div>
+      <div class="card">
+        <h3>Device Volume Mixer</h3>
+        <p>Control master volume and mute states independently for each physical output device inside one unified panel.</p>
+      </div>
+    </section>
+
+    <section class="steps">
+      <h2>Quick Start</h2>
+      <ol>
+        <li><strong>Install:</strong> Run <code>SonicBridge_Setup.exe</code> (bundles the app and required virtual audio cable driver).</li>
+        <li><strong>Mirror Both Speakers:</strong> Select your onboard and Bluetooth outputs, click <strong>Start Dual Mirroring</strong>, and route any app to <strong>CABLE Input</strong>.</li>
+        <li><strong>Tune Sync:</strong> Adjust the <strong>Bluetooth Sync Offset</strong> slider (~120&ndash;180 ms) until both speakers play in unison.</li>
+      </ol>
+    </section>
+
+    <div class="note">
+      <strong>Windows SmartScreen Note:</strong> Because the installer is community-published without a commercial EV certificate, click <em>More info &rarr; Run anyway</em> if Windows Defender prompts on first launch.
+    </div>
+
+    <footer>
+      Built with Python, WASAPI Loopback, PyCaw, and CustomTkinter.
+    </footer>
+  </div>
+
+  <script>
+    // Automatically link buttons to the hosting GitHub repository and latest release
+    (function () {
+      const host = window.location.hostname;
+      const pathParts = window.location.pathname.split("/").filter(Boolean);
+      if (host.endsWith(".github.io") && pathParts.length > 0) {
+        const user = host.replace(".github.io", "");
+        const repo = pathParts[0];
+        const baseUrl = `https://github.com/${user}/${repo}`;
+        document.getElementById("repo-btn").href = baseUrl;
+        document.getElementById("download-btn").href = `${baseUrl}/releases/latest`;
+      }
+    })();
+  </script>
+</body>
+</html>
